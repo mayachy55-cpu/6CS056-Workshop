@@ -17,6 +17,25 @@ class CourseController extends Controller
 
         return view('course.list', ['courses' => $courses]);
     }
+    public function search(Request $request)
+{
+    $search = $request->query('search', '');
+
+    $query = $request->user()->role === 'admin'
+        ? Course::query()
+        : $request->user()->courses();
+
+    $courses = $query
+        ->where('name', 'like', '%' . $search . '%')
+        ->latest()
+        ->get();
+
+    foreach ($courses as $course) {
+        Gate::authorize('manage-course', $course);
+    }
+
+    return response()->json($courses);
+}
 
     public function create()
     {
