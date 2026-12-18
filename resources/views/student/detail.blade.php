@@ -1,21 +1,60 @@
+<x-layouts.app title="Student Details">
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Details</title>
-</head>
-<body>
+    <div class="mx-auto max-w-3xl">
 
-    <h1>Student Details</h1>
+        <div class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
 
-    <p><strong>ID:</strong> {{ $student->id }}</p>
-    <p><strong>Name:</strong> {{ $student->name }}</p>
-    <p><strong>Email:</strong> {{ $student->email }}</p>
-    <p><strong>Phone:</strong> {{ $student->phone }}</p>
-    <p><strong>Address:</strong> {{ $student->address }}</p>
-    <p><strong>Date of Birth:</strong> {{ $student->date_of_birth }}</p>
+            <div class="mb-6 border-b border-gray-200 pb-4">
+                <h1 class="text-2xl font-bold text-gray-900">
+                    Student Details
+                </h1>
+                <p class="mt-1 text-sm text-gray-500">
+                    View complete information about this student.
+                </p>
+            </div>
 
-    <a href="/students">Back to Students</a>
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
 
-</body>
-</html>
+                <div>
+                    <p class="text-sm font-medium text-gray-500">Student ID</p>
+                    <p class="mt-1 font-semibold text-gray-900">{{ $student->id }}</p>
+                </div>
+
+                <div>
+                    <p class="text-sm font-medium text-gray-500">Full Name</p>
+                    <p class="mt-1 font-semibold text-gray-900">{{ $student->name }}</p>
+                </div>
+
+                <div>
+                    <p class="text-sm font-medium text-gray-500">Email</p>
+                    <p class="mt-1 text-gray-900">{{ $student->email }}</p>
+                </div>
+
+                <div>
+                    <p class="text-sm font-medium text-gray-500">Phone</p>
+                    <p class="mt-1 text-gray-900">{{ $student->phone }}</p>
+                </div>
+
+                <div class="sm:col-span-2">
+                    <p class="text-sm font-medium text-gray-500">Address</p>
+                    <p class="mt-1 text-gray-900">{{ $student->address }}</p>
+                </div>
+
+                <div>
+                    <p class="text-sm font-medium text-gray-500">Date of Birth</p>
+                    <p class="mt-1 text-gray-900">{{ $student->date_of_birth }}</p>
+                </div>
+
+            </div>
+
+            <div class="mt-8 border-t border-gray-200 pt-5">
+                <a href="/students"
+                    class="inline-block rounded-md border border-gray-300 px-5 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-100">
+                    Back to Students
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+</x-layouts.app>

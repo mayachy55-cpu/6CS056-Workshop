@@ -1,47 +1,79 @@
 
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    <div class="space-y-6">
 
-    <a href="{{ route('students.create') }}">Create Student</a>
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+                <h1 class="text-3xl font-bold text-gray-900">Students</h1>
+                <p class="mt-1 text-sm text-gray-500">
+                    View and manage registered students.
+                </p>
+            </div>
 
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
-        <input
-            type="search"
-            id="student-search"
-            placeholder="Search by name, email or phone..."
-        >
-    </div>
+            <a href="{{ route('students.create') }}"
+                class="inline-flex items-center justify-center rounded-md bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 transition">
+                + Create Student
+            </a>
+        </div>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+        <div class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
 
-        <tbody id="student-table-body">
-            <tr>
-                <td colspan="5">Loading students...</td>
-            </tr>
-        </tbody>
-    </table>
+            <div class="mb-5 max-w-md">
+                <label for="student-search"
+                    class="mb-2 block text-sm font-medium text-gray-700">
+                    Search Students
+                </label>
 
-    <div class="pagination">
-        <button type="button" id="student-previous" disabled>
-            Previous
-        </button>
+                <input
+                    type="search"
+                    id="student-search"
+                    placeholder="Search by name, email or phone..."
+                    class="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                >
+            </div>
 
-        <span id="student-page">Page 1</span>
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[650px] divide-y divide-gray-200 text-left text-sm">
+                    <thead class="bg-gray-50 text-xs uppercase tracking-wider text-gray-600">
+                        <tr>
+                            <th class="px-4 py-3 font-semibold">ID</th>
+                            <th class="px-4 py-3 font-semibold">Name</th>
+                            <th class="px-4 py-3 font-semibold">Email</th>
+                            <th class="px-4 py-3 font-semibold">Phone</th>
+                            <th class="px-4 py-3 font-semibold">Actions</th>
+                        </tr>
+                    </thead>
 
-        <button type="button" id="student-next" disabled>
-            Next
-        </button>
+                    <tbody id="student-table-body" class="divide-y divide-gray-200 text-gray-700">
+                        <tr>
+                            <td colspan="5" class="px-4 py-6 text-center text-gray-500">
+                                Loading students...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-5 flex flex-col gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                <span id="student-page" class="text-sm text-gray-600">
+                    Page 1
+                </span>
+
+                <div class="flex gap-2">
+                    <button type="button" id="student-previous" disabled
+                        class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40">
+                        Previous
+                    </button>
+
+                    <button type="button" id="student-next" disabled
+                        class="rounded-md border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40">
+                        Next
+                    </button>
+                </div>
+            </div>
+
+        </div>
     </div>
 
     @push('scripts')
@@ -74,19 +106,21 @@
 
                 function renderStudents(students) {
                     if (students.length === 0) {
-                        return '<tr><td colspan="5">No students found.</td></tr>';
+                        return '<tr><td colspan="5" class="px-4 py-6 text-center text-gray-500">No students found.</td></tr>';
                     }
 
                     return students.map(function (student) {
                         return `
-                            <tr>
-                                <td>${escapeHtml(student.id)}</td>
-                                <td>${escapeHtml(student.name)}</td>
-                                <td>${escapeHtml(student.email)}</td>
-                                <td>${escapeHtml(student.phone)}</td>
-                                <td>
-                                    <a href="/students/${encodeURIComponent(student.id)}">View</a>
-                                    <a href="/students/${encodeURIComponent(student.id)}/edit">Edit</a>
+                            <tr class="hover:bg-gray-50 transition">
+                                <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.id)}</td>
+                                <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">${escapeHtml(student.name)}</td>
+                                <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.email)}</td>
+                                <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.phone)}</td>
+                                <td class="whitespace-nowrap px-4 py-3">
+                                    <a class="mr-3 font-medium text-blue-600 hover:text-blue-800"
+                                        href="/students/${encodeURIComponent(student.id)}">View</a>
+                                    <a class="font-medium text-indigo-600 hover:text-indigo-800"
+                                        href="/students/${encodeURIComponent(student.id)}/edit">Edit</a>
                                 </td>
                             </tr>
                         `;
@@ -141,7 +175,7 @@
                         }
 
                         tableBody.innerHTML =
-                            '<tr><td colspan="5">Unable to load students. Please try again.</td></tr>';
+                            '<tr><td colspan="5" class="px-4 py-6 text-center text-red-600">Unable to load students. Please try again.</td></tr>';
 
                         console.error(error);
                     }
